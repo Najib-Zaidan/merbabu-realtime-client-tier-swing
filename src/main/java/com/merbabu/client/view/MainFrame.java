@@ -4,6 +4,9 @@ package com.merbabu.client.view;
 import com.merbabu.client.view.components.AppColors;
 import com.merbabu.client.view.components.Sidebar;
 import com.merbabu.client.view.pages.DashboardPanel;
+import com.merbabu.client.view.pages.AlatPanel;
+import com.merbabu.client.view.pages.AlatPanel;
+import com.merbabu.client.view.pages.PenyewaPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -80,22 +83,35 @@ public class MainFrame extends JFrame {
     }
 
     private void addPages() {
-        contentPanel.add(
-            new DashboardPanel(),
-            "dashboard"
-        );
+    contentPanel.add(
+        new DashboardPanel(),
+        "dashboard"
+    );
 
-        for (Map.Entry<String, String> entry : pageNames.entrySet()) {
-            String key = entry.getKey();
+    contentPanel.add(
+        new AlatPanel(),
+        "alat"
+    );
 
-            if (!key.equals("dashboard")) {
-                contentPanel.add(
-                    createPlaceholder(entry.getValue()),
-                    key
-                );
-            }
+    contentPanel.add(
+        new PenyewaPanel(),
+        "penyewa"
+    );
+
+    for (Map.Entry<String, String> entry : pageNames.entrySet()) {
+        String key = entry.getKey();
+
+        if (!key.equals("dashboard")
+                && !key.equals("alat")
+                && !key.equals("penyewa")) {
+
+            contentPanel.add(
+                createPlaceholder(entry.getValue()),
+                key
+            );
         }
     }
+}
 
     private JPanel createPlaceholder(String title) {
         JPanel panel = new JPanel(new GridBagLayout());
