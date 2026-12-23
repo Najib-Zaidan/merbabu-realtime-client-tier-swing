@@ -1,9 +1,11 @@
 package controller;
 
 import view.MainFrame;
+import view.pages.AlatPanel;
 import view.pages.DashboardPanel;
 import view.pages.KetersediaanPanel;
 import view.pages.PemeliharaanPanel;
+import view.pages.PenyewaPanel;
 import view.pages.PlaceholderPanel;
 
 /**
@@ -28,8 +30,8 @@ public class MainController {
         frame.addPage("dashboard", "Dashboard", new DashboardPanel());
 
         // Master Data (Najib Zaidan)
-        frame.addPage("alat", "Data Alat", new PlaceholderPanel("Data Alat"));
-        frame.addPage("penyewa", "Data Penyewa", new PlaceholderPanel("Data Penyewa"));
+        frame.addPage("alat", "Data Alat", new AlatPanel());
+        frame.addPage("penyewa", "Data Penyewa", new PenyewaPanel());
 
         // Operasional Penyewaan (Maulana Al Alim Munandar)
         frame.addPage("penyewaan", "Data Penyewaan", new PlaceholderPanel("Data Penyewaan"));
